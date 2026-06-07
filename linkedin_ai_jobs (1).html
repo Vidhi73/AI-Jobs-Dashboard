@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Job Trends — LinkedIn</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:1080px;height:1080px;overflow:hidden;background:#070710;}
+.card{width:1080px;height:1080px;background:#070710;position:relative;overflow:hidden;font-family:'Space Grotesk',sans-serif;}
+.b1{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(124,106,247,0.20) 0%,transparent 70%);top:-160px;right:-100px;}
+.b2{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(79,209,192,0.14) 0%,transparent 70%);bottom:-100px;left:-80px;}
+.b3{position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(247,194,106,0.10) 0%,transparent 70%);bottom:280px;right:60px;}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:54px 54px;}
+.inner{position:relative;z-index:1;padding:32px 42px 24px;}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.topbar-left{display:flex;align-items:center;gap:10px;}
+.tl-line{width:24px;height:2px;background:#7c6af7;}
+.tl-txt{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#7c6af7;}
+.topbar-right{display:flex;gap:8px;}
+.tbadge{font-size:10px;font-family:'DM Mono',monospace;padding:4px 10px;border-radius:100px;border:1px solid;}
+.tb-p{background:rgba(124,106,247,0.12);color:#a899ff;border-color:rgba(124,106,247,0.3);}
+.tb-t{background:rgba(79,209,192,0.12);color:#6feee0;border-color:rgba(79,209,192,0.3);}
+.tb-a{background:rgba(247,194,106,0.12);color:#fbd98a;border-color:rgba(247,194,106,0.3);}
+.headline{display:flex;align-items:baseline;gap:14px;margin-bottom:5px;}
+.hl-main{font-family:'Bebas Neue',sans-serif;font-size:68px;line-height:1;color:#f0eff5;letter-spacing:-1px;}
+.hl-out{font-family:'Bebas Neue',sans-serif;font-size:68px;line-height:1;color:transparent;-webkit-text-stroke:2px #7c6af7;letter-spacing:-1px;}
+.hl-sub{font-family:'DM Mono',monospace;font-size:10.5px;color:rgba(240,239,245,0.38);letter-spacing:0.5px;margin-bottom:12px;}
+.hdiv{height:1px;background:linear-gradient(90deg,rgba(124,106,247,0.5),rgba(79,209,192,0.2),transparent);margin-bottom:14px;}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;}
+.mc{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:11px;padding:12px 14px;position:relative;overflow:hidden;}
+.mc::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.mc.p::after{background:#7c6af7;}.mc.t::after{background:#4fd1c0;}.mc.a::after{background:#f7c26a;}.mc.k::after{background:#f46f91;}
+.mc-n{font-family:'Bebas Neue',sans-serif;font-size:34px;line-height:1;margin-bottom:3px;}
+.mc.p .mc-n{color:#a899ff;}.mc.t .mc-n{color:#4fd1c0;}.mc.a .mc-n{color:#f7c26a;}.mc.k .mc-n{color:#f46f91;}
+.mc-l{font-size:9px;font-family:'DM Mono',monospace;color:rgba(240,239,245,0.38);text-transform:uppercase;letter-spacing:1.2px;line-height:1.4;}
+.maingrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px;}
+.panel{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:11px;padding:14px 16px;}
+.ptitle{font-size:9px;font-family:'DM Mono',monospace;color:rgba(240,239,245,0.38);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;}
+.brow{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.blbl{font-size:10.5px;color:rgba(240,239,245,0.7);font-weight:500;width:58px;flex-shrink:0;}
+.btrack{flex:1;height:5px;background:rgba(255,255,255,0.06);border-radius:100px;overflow:hidden;}
+.bfill{height:100%;border-radius:100px;}
+.bval{font-size:10px;font-family:'DM Mono',monospace;color:rgba(240,239,245,0.4);width:40px;text-align:right;flex-shrink:0;}
+.sep{height:1px;background:rgba(255,255,255,0.07);margin:9px 0;}
+.donut-wrap{display:flex;align-items:center;gap:14px;margin-bottom:10px;}
+.ring{position:relative;width:88px;height:88px;flex-shrink:0;}
+.ring svg{transform:rotate(-90deg);}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.rc-n{font-family:'Bebas Neue',sans-serif;font-size:22px;color:#f0eff5;line-height:1;}
+.rc-s{font-size:8px;font-family:'DM Mono',monospace;color:rgba(240,239,245,0.38);text-transform:uppercase;letter-spacing:1px;}
+.ileg{display:flex;flex-direction:column;gap:7px;flex:1;}
+.irow{display:flex;justify-content:space-between;align-items:center;}
+.idot{width:7px;height:7px;border-radius:2px;flex-shrink:0;margin-right:6px;}
+.iname{font-size:11px;color:rgba(240,239,245,0.7);font-weight:500;}
+.ipct{font-family:'Bebas Neue',sans-serif;font-size:18px;color:rgba(240,239,245,0.45);}
+.mlrow{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:rgba(255,255,255,0.04);border-radius:7px;border:1px solid rgba(255,255,255,0.06);margin-bottom:6px;}
+.mlk{font-size:10px;font-family:'DM Mono',monospace;color:rgba(240,239,245,0.4);}
+.mlv{font-family:'Bebas Neue',sans-serif;font-size:18px;}
+.botgrid{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;margin-bottom:10px;}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.pill{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:100px;padding:4px 10px;font-size:10px;color:rgba(240,239,245,0.65);font-weight:500;}
+.pdot{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+.techrow{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.chip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:7px;padding:5px 11px;}
+.cname{font-size:11px;font-weight:600;}
+.cver{font-size:9px;font-family:'DM Mono',monospace;color:rgba(240,239,245,0.3);}
+.footer{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid rgba(255,255,255,0.07);}
+.favatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#7c6af7,#4fd1c0);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:13px;color:white;flex-shrink:0;}
+.fname{font-size:12px;font-weight:600;color:rgba(240,239,245,0.85);}
+.frole{font-size:9px;font-family:'DM Mono',monospace;color:rgba(240,239,245,0.3);margin-top:1px;}
+.fhash{font-size:10px;font-family:'DM Mono',monospace;color:#7c6af7;opacity:0.75;}
+.fyear{font-size:10px;font-family:'DM Mono',monospace;color:rgba(240,239,245,0.25);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:5px;padding:3px 8px;}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="b1"></div><div class="b2"></div><div class="b3"></div>
+  <div class="grid-bg"></div>
+  <div class="inner">
+
+    <div class="topbar">
+      <div class="topbar-left"><div class="tl-line"></div><div class="tl-txt">Data Science Project — 2025</div></div>
+      <div class="topbar-right">
+        <span class="tbadge tb-p">Python</span>
+        <span class="tbadge tb-t">Random Forest</span>
+        <span class="tbadge tb-a">Seaborn / Matplotlib</span>
+      </div>
+    </div>
+
+    <div class="headline">
+      <span class="hl-main">AI JOB</span>
+      <span class="hl-out">TRENDS</span>
+      <span class="hl-main">DASHBOARD</span>
+    </div>
+    <div class="hl-sub">ai_job_trends_dataset.csv &nbsp;·&nbsp; 30,000+ records &nbsp;·&nbsp; Salary Prediction Model</div>
+    <div class="hdiv"></div>
+
+    <div class="metrics">
+      <div class="mc p"><div class="mc-n">30K+</div><div class="mc-l">Job Records Analyzed</div></div>
+      <div class="mc t"><div class="mc-n">$90K</div><div class="mc-l">Avg Median Salary</div></div>
+      <div class="mc a"><div class="mc-n">8+</div><div class="mc-l">Industries Covered</div></div>
+      <div class="mc k"><div class="mc-n">$150K</div><div class="mc-l">Top Salary Observed</div></div>
+    </div>
+
+    <div class="maingrid">
+      <div class="panel">
+        <div class="ptitle">Top Industries · Avg Salary</div>
+        <div class="brow"><div class="blbl">IT</div><div class="btrack"><div class="bfill" style="width:100%;background:#7c6af7"></div></div><div class="bval">$90.5K</div></div>
+        <div class="brow"><div class="blbl">Retail</div><div class="btrack"><div class="bfill" style="width:99%;background:#4fd1c0"></div></div><div class="bval">$90.2K</div></div>
+        <div class="brow"><div class="blbl">Finance</div><div class="btrack"><div class="bfill" style="width:98%;background:#f7c26a"></div></div><div class="bval">$90.1K</div></div>
+        <div class="brow"><div class="blbl">Entertain.</div><div class="btrack"><div class="bfill" style="width:97%;background:#f46f91"></div></div><div class="bval">$90.0K</div></div>
+        <div class="brow"><div class="blbl">Manufact.</div><div class="btrack"><div class="bfill" style="width:96%;background:#5af0a0"></div></div><div class="bval">$89.8K</div></div>
+        <div class="sep"></div>
+        <div class="ptitle">Top Locations</div>
+        <div class="brow"><div class="blbl">USA</div><div class="btrack"><div class="bfill" style="width:100%;background:#7c6af7"></div></div><div class="bval">$90.5K</div></div>
+        <div class="brow"><div class="blbl">Brazil</div><div class="btrack"><div class="bfill" style="width:99%;background:#6b5de6"></div></div><div class="bval">$90.3K</div></div>
+        <div class="brow"><div class="blbl">UK</div><div class="btrack"><div class="bfill" style="width:98%;background:#4fd1c0"></div></div><div class="bval">$90.2K</div></div>
+        <div class="brow"><div class="blbl">Germany</div><div class="btrack"><div class="bfill" style="width:97%;background:#3ec2b1"></div></div><div class="bval">$90.1K</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="ptitle">AI Impact Distribution</div>
+        <div class="donut-wrap">
+          <div class="ring">
+            <svg width="88" height="88" viewBox="0 0 88 88">
+              <circle cx="44" cy="44" r="34" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="9"/>
+              <circle cx="44" cy="44" r="34" fill="none" stroke="#4fd1c0" stroke-width="9" stroke-dasharray="71 142"/>
+              <circle cx="44" cy="44" r="34" fill="none" stroke="#f7c26a" stroke-width="9" stroke-dasharray="73.5 142" stroke-dashoffset="-71"/>
+              <circle cx="44" cy="44" r="34" fill="none" stroke="#f46f91" stroke-width="9" stroke-dasharray="71 142" stroke-dashoffset="-144.5"/>
+            </svg>
+            <div class="ring-center"><div class="rc-n">3</div><div class="rc-s">Levels</div></div>
+          </div>
+          <div class="ileg">
+            <div class="irow"><div style="display:flex;align-items:center;"><div class="idot" style="background:#f46f91"></div><span class="iname">High</span></div><span class="ipct">33%</span></div>
+            <div class="irow"><div style="display:flex;align-items:center;"><div class="idot" style="background:#f7c26a"></div><span class="iname">Moderate</span></div><span class="ipct">34%</span></div>
+            <div class="irow"><div style="display:flex;align-items:center;"><div class="idot" style="background:#4fd1c0"></div><span class="iname">Low</span></div><span class="ipct">33%</span></div>
+          </div>
+        </div>
+        <div class="sep"></div>
+        <div class="ptitle">Feature Importance (RF)</div>
+        <div class="brow"><div class="blbl" style="font-size:9.5px;">Automation</div><div class="btrack"><div class="bfill" style="width:100%;background:#7c6af7"></div></div><div class="bval">0.130</div></div>
+        <div class="brow"><div class="blbl" style="font-size:9.5px;">Job Open.</div><div class="btrack"><div class="bfill" style="width:99%;background:#4fd1c0"></div></div><div class="bval">0.129</div></div>
+        <div class="brow"><div class="blbl" style="font-size:9.5px;">Remote %</div><div class="btrack"><div class="bfill" style="width:98%;background:#f7c26a"></div></div><div class="bval">0.128</div></div>
+        <div class="brow"><div class="blbl" style="font-size:9.5px;">Diversity</div><div class="btrack"><div class="bfill" style="width:97%;background:#f46f91"></div></div><div class="bval">0.127</div></div>
+        <div class="brow"><div class="blbl" style="font-size:9.5px;">Open.2030</div><div class="btrack"><div class="bfill" style="width:96%;background:#5af0a0"></div></div><div class="bval">0.126</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="ptitle">ML Model · Random Forest</div>
+        <div class="mlrow"><span class="mlk">R² Score</span><span class="mlv" style="color:#f46f91">~0.00</span></div>
+        <div class="mlrow"><span class="mlk">MAE</span><span class="mlv" style="color:#f7c26a">$29.8K</span></div>
+        <div class="mlrow"><span class="mlk">Estimators</span><span class="mlv" style="color:#4fd1c0">100</span></div>
+        <div class="sep"></div>
+        <div class="ptitle">Sample Prediction</div>
+        <div class="mlrow"><span class="mlk">Predicted</span><span class="mlv" style="color:#a899ff">$89,028</span></div>
+        <div class="mlrow"><span class="mlk">Actual</span><span class="mlv" style="color:#4fd1c0">$121,278</span></div>
+        <div class="mlrow"><span class="mlk">Difference</span><span class="mlv" style="color:#f46f91">$32,249</span></div>
+        <div class="sep"></div>
+        <div style="font-size:9.5px;font-family:'DM Mono',monospace;color:rgba(240,239,245,0.3);line-height:1.6;">Low R² confirms synthetic data. All features show equal importance (~0.13).</div>
+      </div>
+    </div>
+
+    <div class="botgrid">
+      <div class="panel">
+        <div class="ptitle">Key Findings</div>
+        <div class="pills">
+          <div class="pill"><div class="pdot" style="background:#7c6af7"></div>Salary uniform $30K–$150K</div>
+          <div class="pill"><div class="pdot" style="background:#4fd1c0"></div>No industry dominates</div>
+          <div class="pill"><div class="pdot" style="background:#f7c26a"></div>Experience ≠ salary predictor</div>
+          <div class="pill"><div class="pdot" style="background:#f46f91"></div>Automation Risk = top feature</div>
+          <div class="pill"><div class="pdot" style="background:#5af0a0"></div>USA leads all locations</div>
+          <div class="pill"><div class="pdot" style="background:#a899ff"></div>AI Impact evenly split</div>
+          <div class="pill"><div class="pdot" style="background:#f7c26a"></div>Synthetic dataset confirmed</div>
+          <div class="pill"><div class="pdot" style="background:#4fd1c0"></div>RF outperforms Linear Reg.</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ptitle">Salary Distribution</div>
+        <div style="display:flex;align-items:flex-end;gap:3px;height:64px;margin-bottom:6px;">
+          <div style="flex:1;background:rgba(124,106,247,0.35);border-radius:3px 3px 0 0;height:50%"></div>
+          <div style="flex:1;background:rgba(124,106,247,0.5);border-radius:3px 3px 0 0;height:97%"></div>
+          <div style="flex:1;background:rgba(124,106,247,0.5);border-radius:3px 3px 0 0;height:96%"></div>
+          <div style="flex:1;background:rgba(124,106,247,0.5);border-radius:3px 3px 0 0;height:97%"></div>
+          <div style="flex:1;background:rgba(124,106,247,0.5);border-radius:3px 3px 0 0;height:96%"></div>
+          <div style="flex:1;background:rgba(124,106,247,0.5);border-radius:3px 3px 0 0;height:98%"></div>
+          <div style="flex:1;background:rgba(124,106,247,0.55);border-radius:3px 3px 0 0;height:100%"></div>
+          <div style="flex:1;background:rgba(124,106,247,0.5);border-radius:3px 3px 0 0;height:97%"></div>
+          <div style="flex:1;background:rgba(124,106,247,0.5);border-radius:3px 3px 0 0;height:96%"></div>
+          <div style="flex:1;background:rgba(124,106,247,0.45);border-radius:3px 3px 0 0;height:95%"></div>
+          <div style="flex:1;background:rgba(124,106,247,0.4);border-radius:3px 3px 0 0;height:93%"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:9px;font-family:'DM Mono',monospace;color:rgba(240,239,245,0.3);"><span>$30K</span><span>$90K</span><span>$150K</span></div>
+        <div style="margin-top:8px;font-size:9.5px;font-family:'DM Mono',monospace;color:rgba(240,239,245,0.35);line-height:1.6;">Uniform spread — no salary cluster. Confirms synthetic dataset.</div>
+      </div>
+    </div>
+
+    <div class="techrow">
+      <div class="chip"><span class="cname" style="color:#a899ff">Python</span><span class="cver">3.13</span></div>
+      <div class="chip"><span class="cname" style="color:#4fd1c0">Pandas</span><span class="cver">DataFrame</span></div>
+      <div class="chip"><span class="cname" style="color:#f7c26a">Seaborn</span><span class="cver">EDA</span></div>
+      <div class="chip"><span class="cname" style="color:#f46f91">Matplotlib</span><span class="cver">Charts</span></div>
+      <div class="chip"><span class="cname" style="color:#5af0a0">Scikit-learn</span><span class="cver">ML</span></div>
+      <div class="chip"><span class="cname" style="color:#a899ff">JupyterLab</span><span class="cver">Notebook</span></div>
+    </div>
+
+    <div class="footer">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="favatar">DS</div>
+        <div>
+          <div class="fname">AI Job Trends Analysis</div>
+          <div class="frole">End-to-End Data Science · 7 EDA Charts · Random Forest Model</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="fhash">#DataScience</span>
+        <span class="fhash">#MachineLearning</span>
+        <span class="fhash">#AIJobs</span>
+        <span class="fyear">2025</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
